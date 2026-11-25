@@ -10,6 +10,10 @@ This repository contains the following add-ons:
 
 _Homebridge - HomeKit support for the impatient._
 
+### [NetPulse](./netpulse)
+
+_Real-time network monitor, topology map, and health dashboard for OpenWrt routers._
+
 ### [OpenSpeedTest](./openspeedtest)
 
 _Free & Open-Source HTML5 Network Performance Estimation Tool._
@@ -31,6 +35,7 @@ _A clean, lightweight syslog receiver storing logs from local devices directly i
 | Add-on | Source |
 |---|---|
 | Homebridge | [`logos/homebridge-color-square.png`](https://github.com/homebridge/branding/blob/HEAD/logos/homebridge-color-square.png) in [homebridge/branding](https://github.com/homebridge/branding) (Apache-2.0), resized |
+| NetPulse | [`app/public/icon-192.png`](https://github.com/gnacho/netpulse/blob/HEAD/app/public/icon-192.png) in [gnacho/netpulse](https://github.com/gnacho/netpulse) (AGPL-3.0) |
 | OpenSpeedTest | [`assets/images/icons/android-chrome-192x192.png`](https://github.com/openspeedtest/Speed-Test/blob/HEAD/assets/images/icons/android-chrome-192x192.png) in [openspeedtest/Speed-Test](https://github.com/openspeedtest/Speed-Test) (MIT) |
 | Samba | `icon.png` and `logo.png` of the official [Samba share add-on](https://github.com/home-assistant/addons/tree/master/samba) (Apache-2.0) |
 | SmokePing | [`linuxserver.io/img/smokeping-banner.png`](https://github.com/linuxserver/docker-templates/blob/HEAD/linuxserver.io/img/smokeping-banner.png) in [linuxserver/docker-templates](https://github.com/linuxserver/docker-templates) (GPL-3.0) |

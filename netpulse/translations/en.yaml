@@ -1,0 +1,115 @@
+configuration:
+  PORT:
+    name: Port
+    description: >-
+      HTTP port for the NetPulse web UI and agent ingest API (default: 3100 to
+      avoid conflicting with add-ons on port 3000).
+  AUTH_USER:
+    name: Admin username
+    description: Initial administrator username created on first boot.
+  AUTH_PASS:
+    name: Admin password
+    description: >-
+      Required administrator password (at least 10 characters; placeholder
+      words like changeme or example are rejected by NetPulse).
+  DB_DIR:
+    name: Database directory
+    description: >-
+      Directory where netpulse.db is stored. Defaults to /config (persistent
+      disk). Set to /tmp/netpulse to keep the SQLite database in RAM (tmpfs)
+      to avoid SSD/flash wear; note that NetPulse stores both configuration and
+      time-series metrics in netpulse.db, so /tmp/netpulse resets DB state on
+      restart.
+  NETPULSE_POLL_INTERVAL:
+    name: Poll interval (seconds)
+    description: >-
+      How often NetPulse polls routers over SSH (when no agent is active) and
+      AdGuard Home over HTTP (default: 30).
+  NETPULSE_PUBLIC_URL:
+    name: Public URL for agents
+    description: >-
+      Optional base URL routers use to reach NetPulse (for example
+      http://192.168.1.10:3100). Leave empty for automatic LAN IP detection.
+  ADGUARD_URL:
+    name: AdGuard Home URL
+    description: >-
+      Optional AdGuard Home web UI URL (for example http://192.168.1.1:8080).
+  ADGUARD_USER:
+    name: AdGuard Home username
+    description: Username for AdGuard Home.
+  ADGUARD_PASS:
+    name: AdGuard Home password
+    description: Password for AdGuard Home.
+  ROUTERS_JSON:
+    name: Initial routers JSON
+    description: >-
+      Optional JSON array to seed routers on first boot (when the routers table
+      is empty), for example
+      [{"id":"gw1","name":"Main Router","host":"192.168.1.1","type":"openwrt"}].
+  TRUST_PROXY:
+    name: Trust reverse proxy headers
+    description: >-
+      Set to 1 if accessing NetPulse behind a reverse proxy or Cloudflare
+      Tunnel so X-Forwarded-Proto and X-Forwarded-For headers are honored.
+  COOKIE_SECURE:
+    name: Session cookie Secure flag
+    description: >-
+      Controls the Secure flag on session cookies: auto (default), always, or
+      never.
+  NETPULSE_RDNS:
+    name: Reverse DNS fallback
+    description: >-
+      Enable (1) or disable (0) background forward-confirmed PTR lookups for
+      unnamed private-IP devices.
+  NETPULSE_AUTO_REARM:
+    name: Auto-rearm agents
+    description: >-
+      Set to 1 to automatically restart expired agents over SSH (default: 0).
+  NETPULSE_AUTO_REINSTALL:
+    name: Auto-reinstall agents
+    description: >-
+      Set to 1 to reinstall agents automatically if rearm fails (requires
+      NETPULSE_PUBLIC_URL; default: 0).
+  NETPULSE_MCP_ENABLED:
+    name: Enable MCP server
+    description: >-
+      Set to 1 to expose NetPulse's read-only streamable HTTP MCP endpoint at
+      /mcp (requires API token).
+  NETPULSE_TLS_ENABLED:
+    name: Enable extra HTTPS listener
+    description: >-
+      Set to 1 to run an additional HTTPS listener alongside HTTP (default: 0).
+  NETPULSE_TLS_PORT:
+    name: HTTPS port
+    description: Port for the extra HTTPS listener (default: 3443).
+  NETPULSE_MQTT_ENABLED:
+    name: Enable MQTT (Home Assistant discovery)
+    description: >-
+      Set to 1 to publish fleet and router state to an MQTT broker for Home
+      Assistant auto-discovery (default: 0).
+  NETPULSE_MQTT_HOST:
+    name: MQTT broker host
+    description: Hostname or IP address of the MQTT broker.
+  NETPULSE_MQTT_PORT:
+    name: MQTT broker port
+    description: Port of the MQTT broker (default: 1883, or 8883 with TLS).
+  NETPULSE_MQTT_USER:
+    name: MQTT username
+    description: Username for the MQTT broker.
+  NETPULSE_MQTT_PASS:
+    name: MQTT password
+    description: Password for the MQTT broker.
+  NETPULSE_MQTT_INSTANCE:
+    name: MQTT instance name
+    description: >-
+      Topic prefix and device name suffix in Home Assistant (default: default).
+  NETPULSE_MQTT_INTERVAL:
+    name: MQTT publish interval (seconds)
+    description: How often to publish MQTT snapshots (default: 30).
+  NETPULSE_MQTT_TLS:
+    name: MQTT over TLS
+    description: Set to 1 to connect to the MQTT broker over TLS.
+  NETPULSE_MQTT_TLS_INSECURE:
+    name: MQTT skip TLS verification
+    description: >-
+      Set to 1 to accept a self-signed certificate on the MQTT broker.

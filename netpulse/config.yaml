@@ -1,0 +1,63 @@
+name: NetPulse
+version: 2.54.0
+slug: netpulse
+description: >-
+  Real-time network monitor, topology map, and health dashboard for OpenWrt
+  routers
+url: https://github.com/tronikos/home-assistant-addons/tree/main/netpulse
+image: ghcr.io/gnacho/netpulse
+# Upstream ghcr.io/gnacho/netpulse:2.54.0 currently ships an amd64 binary
+# inside its arm64 image; re-add aarch64 once upstream fixes its arm64 build.
+arch:
+  - amd64
+init: false
+legacy: true
+host_network: true
+tmpfs: true
+ports:
+  3100/tcp: 3100
+ports_description:
+  3100/tcp: NetPulse Web UI
+webui: http://[HOST]:[PORT:3100]
+panel_icon: mdi:router-network
+environment:
+  DATA_DIR: /config
+  NETPULSE_BIND: '0.0.0.0'
+options:
+  PORT: 3100
+  AUTH_USER: admin
+  AUTH_PASS: ''
+  DB_DIR: /config
+  NETPULSE_POLL_INTERVAL: 30
+schema:
+  PORT: port
+  AUTH_USER: str
+  AUTH_PASS: password
+  DB_DIR: str
+  NETPULSE_POLL_INTERVAL: int(5,3600)
+  NETPULSE_PUBLIC_URL: str?
+  ADGUARD_URL: str?
+  ADGUARD_USER: str?
+  ADGUARD_PASS: password?
+  ROUTERS_JSON: str?
+  TRUST_PROXY: list(0|1)?
+  COOKIE_SECURE: list(auto|always|never)?
+  NETPULSE_RDNS: list(0|1)?
+  NETPULSE_AUTO_REARM: list(0|1)?
+  NETPULSE_AUTO_REINSTALL: list(0|1)?
+  NETPULSE_MCP_ENABLED: list(0|1)?
+  NETPULSE_TLS_ENABLED: list(0|1)?
+  NETPULSE_TLS_PORT: port?
+  NETPULSE_MQTT_ENABLED: list(0|1)?
+  NETPULSE_MQTT_HOST: str?
+  NETPULSE_MQTT_PORT: port?
+  NETPULSE_MQTT_USER: str?
+  NETPULSE_MQTT_PASS: password?
+  NETPULSE_MQTT_INSTANCE: str?
+  NETPULSE_MQTT_INTERVAL: int(5,3600)?
+  NETPULSE_MQTT_TLS: list(0|1)?
+  NETPULSE_MQTT_TLS_INSECURE: list(0|1)?
+map:
+  - type: app_config
+    path: /config
+    read_only: false
