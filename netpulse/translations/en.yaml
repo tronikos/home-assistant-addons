@@ -81,7 +81,8 @@ configuration:
       Set to 1 to run an additional HTTPS listener alongside HTTP (default: 0).
   NETPULSE_TLS_PORT:
     name: HTTPS port
-    description: Port for the extra HTTPS listener (default: 3443).
+    description: >-
+      Port for the extra HTTPS listener (default: 3443).
   NETPULSE_MQTT_ENABLED:
     name: Enable MQTT (Home Assistant discovery)
     description: >-
@@ -92,7 +93,8 @@ configuration:
     description: Hostname or IP address of the MQTT broker.
   NETPULSE_MQTT_PORT:
     name: MQTT broker port
-    description: Port of the MQTT broker (default: 1883, or 8883 with TLS).
+    description: >-
+      Port of the MQTT broker (default: 1883, or 8883 with TLS).
   NETPULSE_MQTT_USER:
     name: MQTT username
     description: Username for the MQTT broker.
@@ -105,7 +107,8 @@ configuration:
       Topic prefix and device name suffix in Home Assistant (default: default).
   NETPULSE_MQTT_INTERVAL:
     name: MQTT publish interval (seconds)
-    description: How often to publish MQTT snapshots (default: 30).
+    description: >-
+      How often to publish MQTT snapshots (default: 30).
   NETPULSE_MQTT_TLS:
     name: MQTT over TLS
     description: Set to 1 to connect to the MQTT broker over TLS.

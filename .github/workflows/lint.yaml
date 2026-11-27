@@ -11,6 +11,46 @@ on:
     - cron: "0 0 * * *"
 
 jobs:
+  yaml:
+    name: Validate YAML
+    runs-on: ubuntu-latest
+    steps:
+      - name: ⤵️ Check out code from GitHub
+        uses: actions/checkout@v7
+
+      - name: 🐍 Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: 📦 Install PyYAML
+        run: pip install pyyaml
+
+      - name: ✅ Validate all YAML files
+        run: |
+          python - <<'EOF'
+          from pathlib import Path
+          import sys
+          import yaml
+
+          loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+          errors = 0
+          files = sorted(
+              p for p in Path(".").rglob("*")
+              if ".git" not in p.parts and p.is_file() and p.suffix in {".yaml", ".yml"}
+          )
+          for path in files:
+              try:
+                  with path.open(encoding="utf-8") as f:
+                      yaml.load(f, Loader=loader)
+                  print(f"OK: {path}")
+              except yaml.YAMLError as err:
+                  print(f"ERROR: {path}: {err}", file=sys.stderr)
+                  errors += 1
+          if errors:
+              sys.exit(1)
+          EOF
+
   find:
     name: Find add-ons
     runs-on: ubuntu-latest
